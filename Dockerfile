@@ -13,7 +13,7 @@
 # Dependencies are installed from uv.lock with --locked, so the runtime image
 # is reproducible. Base images are pinned by digest.
 
-FROM python:3.16.0a2-alpine@sha256:ccab9cdd439368f389d4821cd5a04019269ef716ce3d540b33361e3339a38325 AS builder
+FROM python:3.16.0a2-alpine@sha256:4a34538d009100dc5dc7dad043c3d7f443b7e5e5e3c0afe5d2672c7740476846 AS builder
 
 ARG UV_VERSION=0.12.7
 
@@ -31,7 +31,7 @@ COPY src ./src
 
 RUN uv sync --locked --no-dev --no-editable
 
-FROM python:3.16.0a2-alpine@sha256:ccab9cdd439368f389d4821cd5a04019269ef716ce3d540b33361e3339a38325
+FROM python:3.16.0a2-alpine@sha256:4a34538d009100dc5dc7dad043c3d7f443b7e5e5e3c0afe5d2672c7740476846
 
 LABEL org.opencontainers.image.source=https://github.com/Red5d/docker-autocompose
 
